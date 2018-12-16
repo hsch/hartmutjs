@@ -6,29 +6,50 @@ function _possibleConstructorReturn(self, call) { if (!self) { throw new Referen
 
 function _inherits(subClass, superClass) { if (typeof superClass !== "function" && superClass !== null) { throw new TypeError("Super expression must either be null or a function, not " + typeof superClass); } subClass.prototype = Object.create(superClass && superClass.prototype, { constructor: { value: subClass, enumerable: false, writable: true, configurable: true } }); if (superClass) Object.setPrototypeOf ? Object.setPrototypeOf(subClass, superClass) : subClass.__proto__ = superClass; }
 
-import React from "react";
+import React, { Component } from "react";
 
-var Page = function (_React$PureComponent) {
-    _inherits(Page, _React$PureComponent);
+var NavBar = function (_Component) {
+    _inherits(NavBar, _Component);
 
-    function Page() {
-        _classCallCheck(this, Page);
+    function NavBar() {
+        _classCallCheck(this, NavBar);
 
-        return _possibleConstructorReturn(this, (Page.__proto__ || Object.getPrototypeOf(Page)).apply(this, arguments));
+        return _possibleConstructorReturn(this, (NavBar.__proto__ || Object.getPrototypeOf(NavBar)).apply(this, arguments));
     }
 
-    _createClass(Page, [{
+    _createClass(NavBar, [{
         key: "render",
         value: function render() {
+            var children = this.props.children;
+
+            var actualChildren = React.Children.toArray(children).filter(function (child) {
+                return React.Children.count(child.props.children) > 0;
+            });
+            var breadcrumbs = NavBar.withDelimiters(actualChildren, function (key) {
+                return React.createElement(
+                    "span",
+                    { key: key },
+                    " > "
+                );
+            });
             return React.createElement(
                 "div",
-                null,
-                "DIST HACK"
+                { id: "navbar", className: "navbar" },
+                breadcrumbs
             );
         }
     }]);
 
-    return Page;
-}(React.PureComponent);
+    return NavBar;
+}(Component);
 
-export default Page;
+NavBar.withDelimiters = function (arr, delimiter) {
+    if (arr.length === 0) {
+        return [];
+    }
+    return arr.slice(1).reduce(function (xs, x, i) {
+        return xs.concat([delimiter(i), x]);
+    }, [arr[0]]);
+};
+
+export default NavBar;

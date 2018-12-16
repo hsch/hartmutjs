@@ -16,9 +16,13 @@
   },
   "peerDependencies": {
     "react": "^16.5.2",
-    "react-dom": "^16.5.2"
+    "react-dom": "^16.5.2",
+    "react-router": "^4.3.1"
   },
   "scripts": {
     "build": "NODE_ENV=production babel src --out-dir . --copy-files"
+  },
+  "dependencies": {
+    "classnames": "^2.2.6"
   }
 }
