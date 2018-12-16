@@ -2,9 +2,8 @@
   "name": "@trbl.io/hartmut",
   "version": "0.0.2",
   "description": "hartmut.js is the React component library that implements the basic design elements of www.hartmutschnepel.de.",
-  "main": "dist/index.js",
-  "module": "dist/index.js",
-  "files": [ "dist", "README.md" ],
+  "main": "./index.js",
+  "module": "./index.js",
   "repository": {
     "type": "git",
     "url": "https://bitbucket.org/trblio/hartmut.git"
@@ -20,6 +19,6 @@
     "react-dom": "^16.5.2"
   },
   "scripts": {
-    "build": "NODE_ENV=production babel src --out-dir dist --copy-files"
+    "build": "NODE_ENV=production babel src --out-dir . --copy-files"
   }
 }
