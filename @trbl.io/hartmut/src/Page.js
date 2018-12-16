@@ -4,7 +4,7 @@ export default class Page extends React.PureComponent {
 
     render() {
         return (
-            <div>TBD</div>
+            <div>SRC</div>
         );
     }
 }

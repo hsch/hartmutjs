@@ -23,7 +23,7 @@ var Page = function (_React$PureComponent) {
             return React.createElement(
                 "div",
                 null,
-                "TBD"
+                "DIST"
             );
         }
     }]);
