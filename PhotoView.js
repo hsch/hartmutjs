@@ -126,7 +126,7 @@ var PhotoView = function (_Component4) {
 
             return React.createElement(
                 "div",
-                { className: "body photo-view" },
+                { className: "photo-view" },
                 children
             );
         }

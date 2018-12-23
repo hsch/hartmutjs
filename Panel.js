@@ -7,6 +7,8 @@ function _possibleConstructorReturn(self, call) { if (!self) { throw new Referen
 function _inherits(subClass, superClass) { if (typeof superClass !== "function" && superClass !== null) { throw new TypeError("Super expression must either be null or a function, not " + typeof superClass); } subClass.prototype = Object.create(superClass && superClass.prototype, { constructor: { value: subClass, enumerable: false, writable: true, configurable: true } }); if (superClass) Object.setPrototypeOf ? Object.setPrototypeOf(subClass, superClass) : subClass.__proto__ = superClass; }
 
 import React, { Component } from "react";
+import "./Panel.css";
+import slides from "./Panel-slides.gif";
 
 var Panel = function (_Component) {
     _inherits(Panel, _Component);
@@ -26,7 +28,7 @@ var Panel = function (_Component) {
                 React.createElement(
                     "div",
                     { className: "panel-slides" },
-                    React.createElement("img", { src: "/slides.gif", alt: "" })
+                    React.createElement("img", { src: slides, alt: "" })
                 ),
                 React.createElement(
                     "div",

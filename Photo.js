@@ -78,7 +78,7 @@ var InternalLinkPhoto = function (_Component2) {
         value: function render() {
             return React.createElement(
                 Link,
-                this.props,
+                Object.assign({}, this.props, { style: { border: "none", fontSize: 0 } }),
                 React.createElement(InternalPhoto, this.props)
             );
         }

@@ -58,7 +58,7 @@ export default class PhotoView extends Component {
     render() {
         const { children } = this.props;
         return (
-            <div className={"body photo-view"}>
+            <div className={"photo-view"}>
                 {children}
             </div>
         );

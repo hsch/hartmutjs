@@ -51,12 +51,13 @@ export default withRouter(function (_Component) {
             var _props = this.props,
                 href = _props.href,
                 title = _props.title,
+                style = _props.style,
                 children = _props.children;
 
             if (href) {
                 return React.createElement(
                     "a",
-                    { href: href, title: title, onClick: this.onClick },
+                    { href: href, title: title, style: style, onClick: this.onClick },
                     children
                 );
             } else {

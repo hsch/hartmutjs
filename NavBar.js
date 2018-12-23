@@ -7,14 +7,27 @@ function _possibleConstructorReturn(self, call) { if (!self) { throw new Referen
 function _inherits(subClass, superClass) { if (typeof superClass !== "function" && superClass !== null) { throw new TypeError("Super expression must either be null or a function, not " + typeof superClass); } subClass.prototype = Object.create(superClass && superClass.prototype, { constructor: { value: subClass, enumerable: false, writable: true, configurable: true } }); if (superClass) Object.setPrototypeOf ? Object.setPrototypeOf(subClass, superClass) : subClass.__proto__ = superClass; }
 
 import React, { Component } from "react";
+import "./NavBar.css";
 
 var NavBar = function (_Component) {
     _inherits(NavBar, _Component);
 
     function NavBar() {
+        var _ref;
+
+        var _temp, _this, _ret;
+
         _classCallCheck(this, NavBar);
 
-        return _possibleConstructorReturn(this, (NavBar.__proto__ || Object.getPrototypeOf(NavBar)).apply(this, arguments));
+        for (var _len = arguments.length, args = Array(_len), _key = 0; _key < _len; _key++) {
+            args[_key] = arguments[_key];
+        }
+
+        return _ret = (_temp = (_this = _possibleConstructorReturn(this, (_ref = NavBar.__proto__ || Object.getPrototypeOf(NavBar)).call.apply(_ref, [this].concat(args))), _this), _this.setTitle = function (ref) {
+            if (ref) {
+                document.title = ref.innerText;
+            }
+        }, _temp), _possibleConstructorReturn(_this, _ret);
     }
 
     _createClass(NavBar, [{
@@ -34,7 +47,7 @@ var NavBar = function (_Component) {
             });
             return React.createElement(
                 "div",
-                { id: "navbar", className: "navbar" },
+                { className: "navbar", ref: this.setTitle },
                 breadcrumbs
             );
         }

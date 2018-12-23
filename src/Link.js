@@ -21,10 +21,10 @@ export default withRouter(class Link extends Component {
     };
 
     render() {
-        const { href, title, children } = this.props;
+        const { href, title, style, children } = this.props;
         if (href) {
             return (
-                <a href={href} title={title} onClick={this.onClick}>{children}</a>
+                <a href={href} title={title} style={style} onClick={this.onClick}>{children}</a>
             );
         }
         else {
@@ -32,4 +32,3 @@ export default withRouter(class Link extends Component {
         }
     }
 });
-

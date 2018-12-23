@@ -42,7 +42,7 @@ class InternalLinkPhoto extends Component {
 
     render() {
         return (
-            <Link {...this.props}>
+            <Link {...this.props} style={{ border: "none", fontSize: 0 }}>
                 <InternalPhoto {...this.props} />
             </Link>
         );

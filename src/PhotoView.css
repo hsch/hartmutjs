@@ -1,3 +1,11 @@
+.photo-view .navbar {
+    margin-bottom: 0;
+}
+
+.photo-view .footer {
+    margin-top: 0;
+}
+
 .photo-view {
     display: flex;
     flex-direction: column;
@@ -7,7 +15,7 @@
     padding: 0;
 }
 
-.viewport {
+.photo-view .viewport {
     display: flex;
     flex-direction: column;
     height: 100%;
@@ -17,28 +25,28 @@
     min-height: 0;
 }
 
-.content {
+.photo-view .content {
     text-align: unset;
     display: flex;
     min-height: 0;
 }
 
-.wrapper {
+.photo-view .wrapper {
     margin: 0 auto 0 auto;
 }
 
-.anchored {
+.photo-view .anchored {
     display: inline;
     position: relative;
 }
 
-.anchored>img {
+.photo-view .anchored>img {
     max-width: 100%;
     max-height: 100%;
     vertical-align: bottom;
 }
 
-.navigation {
+.photo-view .navigation {
     position: absolute;
     left: 0;
     right: 0;
@@ -46,42 +54,39 @@
 
 
 
-
-.navigation {
-    height: 64px;
-    bottom: -80px; /* height + margin */
+.photo-view .navigation {
+    height: 32px;
+    bottom: -48px; /* height + margin */
 }
-.wrapper {
-    margin-bottom: 80px;
+.photo-view .wrapper {
+    margin-bottom: 48px;
 }
-.navigation img {
-    height: 64px;
+.photo-view .navigation img {
+    height: 32px;
 }
 
+@media (min-width: 400px) and (min-height: 400px) {
+    .photo-view .navigation {
+        height: 64px;
+        bottom: -80px; /* height + margin */
+    }
+    .photo-view .wrapper {
+        margin-bottom: 80px;
+    }
+    .photo-view .navigation img {
+        height: 64px;
+    }
+}
 
-
-@media (orientation: portrait) and (min-width: 640px) {
-    .navigation {
+@media (min-width: 640px) and (min-height: 640px) {
+    .photo-view .navigation {
         height: 100px;
         bottom: -116px; /* height + margin */
     }
-    .wrapper {
+    .photo-view .wrapper {
         margin-bottom: 116px;
     }
-    .navigation img {
-        height: 100px;
-    }
-}
-
-@media (orientation: landscape) and (min-width: 900px) {
-    .navigation {
-        height: 100px;
-        bottom: -116px; /* height + margin */
-    }
-    .wrapper {
-        margin-bottom: 116px;
-    }
-    .navigation img {
+    .photo-view .navigation img {
         height: 100px;
     }
 }

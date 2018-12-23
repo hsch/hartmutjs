@@ -1,4 +1,5 @@
 import React, { Component } from "react"
+import "./NavBar.css"
 
 export default class NavBar extends Component {
 
@@ -11,6 +12,12 @@ export default class NavBar extends Component {
         }, [ arr[0] ]);
     };
 
+    setTitle = (ref) => {
+        if (ref) {
+            document.title = ref.innerText;
+        }
+    };
+
     render() {
         const { children } = this.props;
         const actualChildren = React.Children.toArray(children).filter((child) => {
@@ -18,7 +25,7 @@ export default class NavBar extends Component {
         });
         const breadcrumbs = NavBar.withDelimiters(actualChildren, (key) => <span key={key}> > </span>);
         return (
-            <div id="navbar" className="navbar">{breadcrumbs}</div>
+            <div className={"navbar"} ref={this.setTitle}>{breadcrumbs}</div>
         );
     }
 }
