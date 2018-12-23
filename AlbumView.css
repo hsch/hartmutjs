@@ -11,8 +11,6 @@
     grid-gap: 14px;
     margin-top: 14px;
     margin-bottom: 14px;
-    margin-left: unset;
-    margin-right: unset;
 }
 
 .album-view .gallery img {
@@ -59,7 +57,7 @@
     }
 }
 
-@media (min-width: 900px) {
+@media (min-width: 940px) {
 
     .album-view .content {
         width: 900px;
@@ -79,6 +77,8 @@
         grid-area: gallery;
         margin-top: 0;
         margin-bottom: 0;
+        margin-left: initial;
+        margin-right: initial;
     }
 
     .album-view .disclaimer {
