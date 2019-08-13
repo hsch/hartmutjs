@@ -1,4 +1,5 @@
 import React, { Component } from "react"
+import { withRouter } from "react-router"
 
 import Link from "./Link"
 
@@ -16,9 +17,26 @@ export class Navigation extends Component {
 }
 
 
-function createLinkClass(float) {
+function createLinkClass(float, key) {
 
-    return class extends Component {
+    return withRouter(class extends Component {
+
+        componentDidMount() {
+            document.addEventListener("keydown", this.onKeyDown);
+        }
+
+        componentWillUnmount() {
+            document.removeEventListener("keydown", this.onKeyDown);
+        }
+
+        onKeyDown = (event) => {
+            const { history, href } = this.props;
+            if (event.key === key) {
+                event.stopPropagation();
+                event.preventDefault();
+                history.push(href);
+            }
+        };
 
         render() {
             const { title, href, children } = this.props;
@@ -28,7 +46,7 @@ function createLinkClass(float) {
                 </div>
             );
         }
-    };
+    });
 }
 
 
@@ -52,8 +70,8 @@ export default class PhotoView extends Component {
 
     static Content = Content;
     static Navigation = Navigation;
-    static Previous = createLinkClass("left");
-    static Next = createLinkClass("right");;
+    static Previous = createLinkClass("left", "ArrowLeft");
+    static Next = createLinkClass("right", "ArrowRight");
 
     render() {
         const { children } = this.props;

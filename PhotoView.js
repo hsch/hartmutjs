@@ -7,6 +7,7 @@ function _possibleConstructorReturn(self, call) { if (!self) { throw new Referen
 function _inherits(subClass, superClass) { if (typeof superClass !== "function" && superClass !== null) { throw new TypeError("Super expression must either be null or a function, not " + typeof superClass); } subClass.prototype = Object.create(superClass && superClass.prototype, { constructor: { value: subClass, enumerable: false, writable: true, configurable: true } }); if (superClass) Object.setPrototypeOf ? Object.setPrototypeOf(subClass, superClass) : subClass.__proto__ = superClass; }
 
 import React, { Component } from "react";
+import { withRouter } from "react-router";
 
 import Link from "./Link";
 
@@ -38,18 +39,47 @@ export var Navigation = function (_Component) {
     return Navigation;
 }(Component);
 
-function createLinkClass(float) {
+function createLinkClass(float, key) {
 
-    return function (_Component2) {
-        _inherits(_class, _Component2);
+    return withRouter(function (_Component2) {
+        _inherits(_class2, _Component2);
 
-        function _class() {
-            _classCallCheck(this, _class);
+        function _class2() {
+            var _ref;
 
-            return _possibleConstructorReturn(this, (_class.__proto__ || Object.getPrototypeOf(_class)).apply(this, arguments));
+            var _temp, _this2, _ret;
+
+            _classCallCheck(this, _class2);
+
+            for (var _len = arguments.length, args = Array(_len), _key = 0; _key < _len; _key++) {
+                args[_key] = arguments[_key];
+            }
+
+            return _ret = (_temp = (_this2 = _possibleConstructorReturn(this, (_ref = _class2.__proto__ || Object.getPrototypeOf(_class2)).call.apply(_ref, [this].concat(args))), _this2), _this2.onKeyDown = function (event) {
+                var _this2$props = _this2.props,
+                    history = _this2$props.history,
+                    href = _this2$props.href;
+
+                console.info("keypress", { eventKey: event.key, key: key });
+                if (event.key === key) {
+                    event.stopPropagation();
+                    event.preventDefault();
+                    history.push(href);
+                }
+            }, _temp), _possibleConstructorReturn(_this2, _ret);
         }
 
-        _createClass(_class, [{
+        _createClass(_class2, [{
+            key: "componentDidMount",
+            value: function componentDidMount() {
+                document.addEventListener("keydown", this.onKeyDown);
+            }
+        }, {
+            key: "componentWillUnmount",
+            value: function componentWillUnmount() {
+                document.removeEventListener("keydown", this.onKeyDown);
+            }
+        }, {
             key: "render",
             value: function render() {
                 var _props = this.props,
@@ -69,8 +99,8 @@ function createLinkClass(float) {
             }
         }]);
 
-        return _class;
-    }(Component);
+        return _class2;
+    }(Component));
 }
 
 export var Content = function (_Component3) {
@@ -137,6 +167,6 @@ var PhotoView = function (_Component4) {
 
 PhotoView.Content = Content;
 PhotoView.Navigation = Navigation;
-PhotoView.Previous = createLinkClass("left");
-PhotoView.Next = createLinkClass("right");
+PhotoView.Previous = createLinkClass("left", "ArrowLeft");
+PhotoView.Next = createLinkClass("right", "ArrowRight");
 export default PhotoView;
