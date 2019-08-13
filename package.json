@@ -1,6 +1,6 @@
 {
   "name": "@trbl.io/hartmut",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "description": "hartmut.js is the React component library that implements the basic design elements of www.hartmutschnepel.de.",
   "main": "./index.js",
   "module": "./index.js",
