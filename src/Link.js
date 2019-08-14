@@ -12,8 +12,9 @@ export default withRouter(class Link extends Component {
             window.location.href = href;
             return;
         }
-        if (location.pathname === href) {
-            console.info("Ignoring navigation.", { href });
+        const currentHref = location.pathname + location.search;
+        if (currentHref === href) {
+            console.info("Ignoring navigation.", { currentHref, href });
             return;
         }
         console.info("Navigating...", { href });

@@ -60,7 +60,6 @@ function createLinkClass(float, key) {
                     history = _this2$props.history,
                     href = _this2$props.href;
 
-                console.info("keypress", { eventKey: event.key, key: key });
                 if (event.key === key) {
                     event.stopPropagation();
                     event.preventDefault();

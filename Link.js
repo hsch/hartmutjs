@@ -36,8 +36,9 @@ export default withRouter(function (_Component) {
                 window.location.href = href;
                 return;
             }
-            if (location.pathname === href) {
-                console.info("Ignoring navigation.", { href: href });
+            var currentHref = location.pathname + location.search;
+            if (currentHref === href) {
+                console.info("Ignoring navigation.", { currentHref: currentHref, href: href });
                 return;
             }
             console.info("Navigating...", { href: href });
