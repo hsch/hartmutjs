@@ -21,15 +21,7 @@ var InternalPhoto = function (_Component) {
 
         var _this = _possibleConstructorReturn(this, (InternalPhoto.__proto__ || Object.getPrototypeOf(InternalPhoto)).call(this, props));
 
-        var _this$props = _this.props,
-            width = _this$props.width,
-            height = _this$props.height;
-
-        var canvas = document.createElement("canvas");
-        canvas.width = width;
-        canvas.height = height;
-        var src = canvas.toDataURL();
-        _this.state = { src: src, loading: true };
+        _this.state = { initialising: true };
         return _this;
     }
 
@@ -38,13 +30,28 @@ var InternalPhoto = function (_Component) {
         value: function componentDidMount() {
             var _this2 = this;
 
-            var image = new Image();
-            var src = this.props.src;
+            var _props = this.props,
+                width = _props.width,
+                height = _props.height,
+                src = _props.src;
 
-            image.onload = function () {
-                _this2.setState({ src: src, loading: false });
-            };
-            image.src = src;
+
+            var canvas = document.createElement("canvas");
+            canvas.width = width;
+            canvas.height = height;
+            var data = canvas.toDataURL();
+            this.setState({ src: data });
+
+            window.setTimeout(function () {
+
+                _this2.setState({ loading: true, initialising: false });
+
+                var image = new Image();
+                image.onload = function () {
+                    _this2.setState({ src: src, loading: false });
+                };
+                image.src = src;
+            });
         }
     }, {
         key: "render",
@@ -52,9 +59,10 @@ var InternalPhoto = function (_Component) {
             var title = this.props.title;
             var _state = this.state,
                 src = _state.src,
+                initialising = _state.initialising,
                 loading = _state.loading;
 
-            var className = classNames({ loading: loading, "with-border": true });
+            var className = classNames({ loading: loading, initialising: initialising, "with-border": true });
             return React.createElement("img", { className: className,
                 src: src,
                 alt: title });

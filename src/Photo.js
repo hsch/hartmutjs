@@ -7,29 +7,38 @@ import "./Photo.css"
 
 class InternalPhoto extends Component {
 
+    state = { initialising: true };
+
     constructor(props) {
         super(props);
-        const { width, height } = this.props;
-        const canvas = document.createElement("canvas");
-        canvas.width = width;
-        canvas.height = height;
-        const src  = canvas.toDataURL();
-        this.state = { src, loading: true };
     }
 
     componentDidMount() {
-        const image = new Image();
-        const { src  } = this.props;
-        image.onload = () => {
-            this.setState({ src, loading: false });
-        };
-        image.src = src;
+
+        const { width, height, src } = this.props;
+
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+        const data  = canvas.toDataURL();
+        this.setState({ src: data });
+
+        window.setTimeout(() => {
+
+            this.setState({loading: true, initialising: false});
+
+            const image = new Image();
+            image.onload = () => {
+                this.setState({src, loading: false});
+            };
+            image.src = src;
+        });
     }
 
     render() {
         const { title } = this.props;
-        const { src, loading } = this.state;
-        const className = classNames({ loading, "with-border": true });
+        const { src, initialising, loading } = this.state;
+        const className = classNames({ loading, initialising,  "with-border": true });
         return (
             <img className={className}
                  src={src}
