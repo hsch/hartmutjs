@@ -10,6 +10,8 @@
     background-blend-mode: hue;
     background-color: rgba(102, 102, 102, 0);
     transition: background-color 1s;
+    background-repeat: no-repeat;
+    background-size: cover;
 }
 
 .body .album-link>div {
