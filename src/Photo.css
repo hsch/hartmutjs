@@ -1,9 +1,15 @@
+.body img.with-border.loading {
+    background-color: rgba(153, 153, 153, 1);
+}
+
 .body img.with-border {
     border: 4px solid white;
     margin: -4px;
     border-radius: 1px;
     box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.25);
-    background-color: #666;
+    background-blend-mode: hue;
+    background-color: rgba(102, 102, 102, 0);
+    transition: background-color 1s;
 }
 
 .body .album-link>div {

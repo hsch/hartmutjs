@@ -32,16 +32,13 @@ export default withRouter(function (_Component) {
                 href = _this$props.href;
 
             if (href.startsWith("https://")) {
-                console.info("Old school nav", { href: href });
                 window.location.href = href;
                 return;
             }
             var currentHref = location.pathname + location.search;
             if (currentHref === href) {
-                console.info("Ignoring navigation.", { currentHref: currentHref, href: href });
                 return;
             }
-            console.info("Navigating...", { href: href });
             history.push(href);
         }, _temp), _possibleConstructorReturn(_this, _ret);
     }

@@ -7,7 +7,7 @@ import "./Photo.css"
 
 class InternalPhoto extends Component {
 
-    state = { initialising: true };
+    state = { loading: true, initialising: true };
 
     constructor(props) {
         super(props);
@@ -24,12 +24,10 @@ class InternalPhoto extends Component {
         this.setState({ src: data });
 
         window.setTimeout(() => {
-
             this.setState({loading: true, initialising: false});
-
             const image = new Image();
             image.onload = () => {
-                this.setState({src, loading: false});
+                this.setState({backgroundUrl: src, loading: false});
             };
             image.src = src;
         });
@@ -37,11 +35,13 @@ class InternalPhoto extends Component {
 
     render() {
         const { title } = this.props;
-        const { src, initialising, loading } = this.state;
+        const { src, backgroundUrl, initialising, loading } = this.state;
         const className = classNames({ loading, initialising,  "with-border": true });
+        const style = loading ? {} : { backgroundImage: "url('" + backgroundUrl + "')" };
         return (
             <img className={className}
                  src={src}
+                 style={style}
                  alt={title} />
         );
     }

@@ -8,16 +8,13 @@ export default withRouter(class Link extends Component {
         e.preventDefault();
         const { location, history, href } = this.props;
         if (href.startsWith("https://")) {
-            console.info("Old school nav", { href });
             window.location.href = href;
             return;
         }
         const currentHref = location.pathname + location.search;
         if (currentHref === href) {
-            console.info("Ignoring navigation.", { currentHref, href });
             return;
         }
-        console.info("Navigating...", { href });
         history.push(href);
     };
 

@@ -21,7 +21,7 @@ var InternalPhoto = function (_Component) {
 
         var _this = _possibleConstructorReturn(this, (InternalPhoto.__proto__ || Object.getPrototypeOf(InternalPhoto)).call(this, props));
 
-        _this.state = { initialising: true };
+        _this.state = { loading: true, initialising: true };
         return _this;
     }
 
@@ -43,12 +43,10 @@ var InternalPhoto = function (_Component) {
             this.setState({ src: data });
 
             window.setTimeout(function () {
-
                 _this2.setState({ loading: true, initialising: false });
-
                 var image = new Image();
                 image.onload = function () {
-                    _this2.setState({ src: src, loading: false });
+                    _this2.setState({ backgroundUrl: src, loading: false });
                 };
                 image.src = src;
             });
@@ -59,12 +57,15 @@ var InternalPhoto = function (_Component) {
             var title = this.props.title;
             var _state = this.state,
                 src = _state.src,
+                backgroundUrl = _state.backgroundUrl,
                 initialising = _state.initialising,
                 loading = _state.loading;
 
             var className = classNames({ loading: loading, initialising: initialising, "with-border": true });
+            var style = loading ? {} : { backgroundImage: "url('" + backgroundUrl + "')" };
             return React.createElement("img", { className: className,
                 src: src,
+                style: style,
                 alt: title });
         }
     }]);
