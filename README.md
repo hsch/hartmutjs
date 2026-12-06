@@ -11,7 +11,7 @@ but is continuously developed further to fit our own specific requirements.
 ## Getting started
 `hartmut.js` can be installed from NPM:
 ```
-npm install @hsch/hartmut
+npm install @trbl.io/hartmut
 ```
 
 More documentation can be found on [the homepage](https://hartmutjs.trbl.io).
