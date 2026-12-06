@@ -1,12 +1,15 @@
 {
-  "name": "@trbl.io/hartmut",
+  "name": "@hsch/hartmut",
   "version": "0.0.6",
   "description": "hartmut.js is the React component library that implements the basic design elements of www.hartmutschnepel.de.",
   "main": "./index.js",
   "module": "./index.js",
   "repository": {
     "type": "git",
-    "url": "https://bitbucket.org/trblio/hartmut.git"
+    "url": "git+https://github.com/hsch/hartmutjs.git"
+  },
+  "bugs": {
+    "url": "https://github.com/hsch/hartmutjs/issues"
   },
   "homepage": "https://hartmutjs.trbl.io/",
   "license": "CC-BY-NC-SA-2.5",
