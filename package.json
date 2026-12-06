@@ -2,8 +2,19 @@
   "name": "@trbl.io/hartmut",
   "version": "0.0.6",
   "description": "hartmut.js is the React component library that implements the basic design elements of www.hartmutschnepel.de.",
-  "main": "./index.js",
-  "module": "./index.js",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "exports": {
+    ".": "./dist/index.js",
+    "./*.css": "./dist/*.css"
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/hsch/hartmutjs.git"
@@ -13,19 +24,20 @@
   },
   "homepage": "https://hartmutjs.trbl.io/",
   "license": "CC-BY-NC-SA-2.5",
-  "devDependencies": {
-    "babel-cli": "^6.26.0",
-    "babel-preset-react-app": "^3.1.2"
-  },
-  "peerDependencies": {
-    "react": "^16.5.2",
-    "react-dom": "^16.5.2",
-    "react-router": "^4.3.1"
-  },
   "scripts": {
-    "build": "NODE_ENV=production babel src --out-dir . --copy-files"
+    "build": "rm -rf dist && babel src --out-dir dist --copy-files",
+    "prepublishOnly": "npm run build"
   },
   "dependencies": {
-    "classnames": "^2.2.6"
+    "classnames": "^2.5.1"
+  },
+  "peerDependencies": {
+    "react": "^16.14.0 || ^17.0.0 || ^18.0.0 || ^19.0.0"
+  },
+  "devDependencies": {
+    "@babel/cli": "^7.29.17",
+    "@babel/core": "^7.29.17",
+    "@babel/preset-env": "^7.29.17",
+    "@babel/preset-react": "^7.29.17"
   }
 }

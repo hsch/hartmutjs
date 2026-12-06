@@ -1,84 +1,66 @@
-import React, { Component } from "react"
-import { withRouter } from "react-router"
+import { useEffect } from "react"
 
-import Link from "./Link"
+import Link from "./Link.js"
+import { useNavigate } from "./Navigation.js"
 
 import "./hartmut.css"
 import "./PhotoView.css"
 
-export class Navigation extends Component {
-
-    render() {
-        const { children } = this.props;
-        return (
-            <div className={"navigation"}>{children}</div>
-        );
-    }
+export function Navigation({ children }) {
+    return <div className="navigation">{children}</div>;
 }
 
+function isTyping(target) {
+    return target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName);
+}
 
-function createLinkClass(float, key) {
+// A previous/next link that floats to one side and also follows the given arrow key.
+function createLinkComponent(float, key) {
 
-    return withRouter(class extends Component {
+    return function ({ title, href, children }) {
+        const navigate = useNavigate();
 
-        componentDidMount() {
-            document.addEventListener("keydown", this.onKeyDown);
-        }
-
-        componentWillUnmount() {
-            document.removeEventListener("keydown", this.onKeyDown);
-        }
-
-        onKeyDown = (event) => {
-            const { history, href } = this.props;
-            if (event.key === key) {
+        useEffect(() => {
+            if (!href) {
+                return;
+            }
+            const onKeyDown = (event) => {
+                if (event.key !== key || event.metaKey || event.ctrlKey || event.altKey || isTyping(event.target)) {
+                    return;
+                }
                 event.stopPropagation();
                 event.preventDefault();
-                history.push(href);
-            }
-        };
+                navigate(href);
+            };
+            document.addEventListener("keydown", onKeyDown);
+            return () => document.removeEventListener("keydown", onKeyDown);
+        });
 
-        render() {
-            const { title, href, children } = this.props;
-            return (
-                <div style={{ float }}>
-                    <Link title={title} href={href}>{children}</Link>
-                </div>
-            );
-        }
-    });
-}
-
-
-export class Content extends Component {
-
-    render() {
-        const { children } = this.props;
         return (
-            <div className={"viewport"}>
-                <div className={"content"}>
-                    <div className={"wrapper"}>
-                        <div className={"anchored"}>{children}</div>
-                    </div>
-                </div>
+            <div style={{ float }}>
+                <Link title={title} href={href}>{children}</Link>
             </div>
         );
-    }
+    };
 }
 
-export default class PhotoView extends Component {
-
-    static Content = Content;
-    static Navigation = Navigation;
-    static Previous = createLinkClass("left", "ArrowLeft");
-    static Next = createLinkClass("right", "ArrowRight");
-
-    render() {
-        const { children } = this.props;
-        return (
-            <div className={"photo-view"}>
-                {children}
+export function Content({ children }) {
+    return (
+        <div className="viewport">
+            <div className="content">
+                <div className="wrapper">
+                    <div className="anchored">{children}</div>
+                </div>
             </div>
-        );
-    }
+        </div>
+    );
 }
+
+export default function PhotoView({ children }) {
+    return <div className="photo-view">{children}</div>;
+}
+
+PhotoView.Content = Content;
+PhotoView.Navigation = Navigation;
+PhotoView.Previous = createLinkComponent("left", "ArrowLeft");
+PhotoView.Next = createLinkComponent("right", "ArrowRight");

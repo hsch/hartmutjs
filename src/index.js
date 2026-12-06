@@ -1,22 +1,11 @@
-import AlbumView from "./AlbumView.css"
-import Footer from "./Footer"
-import Gallery from "./Gallery"
-import Link from "./Link"
-import NavBar from "./NavBar"
-import Panel from "./Panel"
-import Photo from "./Photo"
-import PhotoView from "./PhotoView"
-import SimpleView from "./SimpleView"
-import Title from "./Title"
-export {
-    AlbumView,
-    Footer,
-    Gallery,
-    Link,
-    NavBar,
-    Panel,
-    Photo,
-    PhotoView,
-    SimpleView,
-    Title,
-};
+export { default as AlbumView } from "./AlbumView.js"
+export { default as Footer } from "./Footer.js"
+export { default as Gallery } from "./Gallery.js"
+export { default as Link } from "./Link.js"
+export { default as NavBar } from "./NavBar.js"
+export { NavigationProvider } from "./Navigation.js"
+export { default as Panel } from "./Panel.js"
+export { default as Photo } from "./Photo.js"
+export { default as PhotoView } from "./PhotoView.js"
+export { default as SimpleView } from "./SimpleView.js"
+export { default as Title } from "./Title.js"

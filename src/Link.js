@@ -1,32 +1,21 @@
-import React, { Component } from "react"
-import { withRouter } from "react-router"
+import { isExternal, useNavigate } from "./Navigation.js"
 
-export default withRouter(class Link extends Component {
+export default function Link({ href, title, style, children }) {
+    const navigate = useNavigate();
 
-    onClick = (e) => {
+    if (!href) {
+        return <>{children}</>;
+    }
+
+    const onClick = (e) => {
         e.stopPropagation();
+        // Leave modified clicks (new tab/window, download) and external links to the browser.
+        if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || isExternal(href)) {
+            return;
+        }
         e.preventDefault();
-        const { location, history, href } = this.props;
-        if (href.startsWith("https://")) {
-            window.location.href = href;
-            return;
-        }
-        const currentHref = location.pathname + location.search;
-        if (currentHref === href) {
-            return;
-        }
-        history.push(href);
+        navigate(href);
     };
 
-    render() {
-        const { href, title, style, children } = this.props;
-        if (href) {
-            return (
-                <a href={href} title={title} style={style} onClick={this.onClick}>{children}</a>
-            );
-        }
-        else {
-            return [children];
-        }
-    }
-});
+    return <a href={href} title={title} style={style} onClick={onClick}>{children}</a>;
+}
