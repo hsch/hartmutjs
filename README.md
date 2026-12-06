@@ -11,7 +11,7 @@ of Stopdesign.
 
 All current development
 is happening on the
-[experimental](https://bitbucket.org/trblio/hartmut/branch/experimental)
+[experimental](https://github.com/hsch/hartmutjs/tree/experimental)
 branch.
 
 [Learn more](https://hartmutjs.trbl.io/).
